@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MD5 Visualizer</title>
+</head>
+
+<body>
+
+<h2>MD5 Algorithm (Step by Step)</h2>
+
+<form method="post">
+<input type="text" name="message" placeholder="Enter message">
+<button type="submit">Generate MD5</button>
+</form>
+
+{% if hash %}
+<h3>Final MD5 Hash:</h3>
+<p>{{ hash }}</p>
+{% endif %}
+
+{% if steps %}
+<h3>Intermediate Steps:</h3>
+<ul>
+{% for s in steps %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+
+</body>
+</html>

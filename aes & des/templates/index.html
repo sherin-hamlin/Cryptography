@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DES & AES Encryption with Rounds</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 30px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 60%;
+            margin: auto;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .output {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 80%;
+            margin: 30px auto;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        pre {
+            background-color: #eee;
+            padding: 15px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>DES & AES Encryption + Decryption (With Rounds)</h1>
+
+    <form method="POST">
+
+    <label>Enter Plain Text:</label>
+    <input type="text" name="text" required>
+
+    <label>Enter Key:</label>
+    <input type="text" name="key" required>
+
+    <label>Select Algorithm:</label>
+    <select name="algorithm">
+        <option value="DES">DES</option>
+        <option value="AES">AES</option>
+    </select>
+
+    <label>Select Action:</label>
+    <select name="action">
+        <option value="Encrypt">Encrypt</option>
+        <option value="Decrypt">Decrypt</option>
+    </select>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+    {% if result %}
+    <div class="output">
+        <h2>Final Output:</h2>
+        <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+
+    {% if steps %}
+    <div class="output">
+        <h2>Intermediate Steps / Rounds:</h2>
+        <pre>{{ steps }}</pre>
+    </div>
+    {% endif %}
+
+</body>
+</html>

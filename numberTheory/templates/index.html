@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Theory Calculator</title>
+</head>
+<body style="font-family: Arial; padding:40px">
+
+<h2> <br>Euler Totient <br> Fermat Factorization</h2>
+
+<form method="POST">
+    <input type="number" name="number" placeholder="Enter number" required>
+
+    <select name="operation">
+        <option value="primitive">Primitive Root</option>
+        <option value="fermat">Fermat Factorization</option>
+        <option value="euler">Euler Totient</option>
+    </select>
+
+    <button type="submit">Calculate</button>
+</form>
+
+<hr>
+
+{% if primitive %}
+<h3>Primitive Roots: {{ primitive }}</h3>
+<pre>
+{% for step in primitive_steps %}
+{{ step }}
+{% endfor %}
+</pre>
+{% endif %}
+
+{% if factors %}
+<h3>Factors: {{ factors[0] }} , {{ factors[1] }}</h3>
+<pre>
+{% for step in fermat_steps %}
+{{ step }}
+{% endfor %}
+</pre>
+{% endif %}
+
+{% if euler %}
+<h3>Euler Totient φ(n): {{ euler }}</h3>
+<pre>
+{% for step in euler_steps %}
+{{ step }}
+{% endfor %}
+</pre>
+{% endif %}
+
+</body>
+</html>

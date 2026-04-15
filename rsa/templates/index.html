@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>RSA Encryption</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#e8e6e6;
+color:rgb(0, 0, 0);
+text-align:center;
+padding:40px;
+}
+
+input{
+padding:10px;
+width:300px;
+}
+
+button{
+padding:10px 20px;
+background:#060606;
+border:none;
+color:white;
+}
+
+.box{
+margin-top:30px;
+padding:20px;
+background:#e8e5e5;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>RSA Encryption Demo</h1>
+
+<form method="POST">
+
+<input type="text" name="message" placeholder="Enter Message">
+
+<br><br>
+
+<button type="submit">Encrypt</button>
+
+</form>
+
+{% if result %}
+
+<div class="box">
+
+<h2>Generated Values</h2>
+<p>p = {{result.p}}</p>
+<p>q = {{result.q}}</p>
+<p>n = {{result.n}}</p>
+<p>phi = {{result.phi}}</p>
+
+<p>Public Key (e,n) = ({{result.e}}, {{result.n}})</p>
+<p>Private Key (d,n) = ({{result.d}}, {{result.n}})</p>
+
+</div>
+
+
+<div class="box">
+<h2>Encryption Steps</h2>
+{% for step in result.enc_steps %}
+<p>{{step}}</p>
+{% endfor %}
+
+<h3>Cipher Text</h3>
+
+<p>{{result.cipher}}</p>
+
+</div>
+
+
+<div class="box">
+
+<h2>Decryption Steps</h2>
+
+{% for step in result.dec_steps %}
+<p>{{step}}</p>
+{% endfor %}
+
+<h3>Decrypted Message</h3>
+
+<p>{{result.decrypted}}</p>
+
+</div>
+
+{% endif %}
+
+</body>
+
+</html>

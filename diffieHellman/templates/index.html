@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diffie-Hellman </title>
+
+    <style>
+        body { font-family: Arial; background: #f4f6f9; padding: 30px; }
+        h1 { text-align: center; }
+
+        form, .output {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Diffie-Hellman Key Exchange </h1>
+
+<form action="/calculate" method="POST">
+
+    <label>Prime (p)</label>
+    <input type="number" name="p" required>
+
+    <label>Primitive Root (g)</label>
+    <input type="number" name="g" required>
+
+    <label>Alice Private Key (a)</label>
+    <input type="number" name="a" required>
+
+    <label>Bob Private Key (b)</label>
+    <input type="number" name="b" required>
+
+    <button type="submit">Compute</button>
+
+</form>
+
+{% if result %}
+
+<div class="output">
+    <h2>Results</h2>
+
+    <p><b>Public Key A:</b> {{result.public_key_a}}</p>
+    <p><b>Public Key B:</b> {{result.public_key_b}}</p>
+
+    <p><b>Shared Secret (Alice):</b> {{result.shared_secret_a}}</p>
+    <p><b>Shared Secret (Bob):</b> {{result.shared_secret_b}}</p>
+</div>
+
+<div class="output">
+    <h2>Intermediate Steps</h2>
+    <pre>{{result.steps}}</pre>
+</div>
+
+{% endif %}
+
+</body>
+</html>

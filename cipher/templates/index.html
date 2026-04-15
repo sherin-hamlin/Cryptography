@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Classical Ciphers</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 600px;
+            margin: auto;
+            border-radius: 8px;
+        }
+        label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Classical Encryption Techniques</h2>
+
+    <form method="POST">
+        <label>Cipher:</label>
+        <select name="cipher">
+            <option value="playfair">Playfair</option>
+            <option value="vigenere">Vigenere</option>
+            <option value="affine">Affine</option>
+        </select>
+        <br><br>
+
+        <label>Operation:</label>
+        <input type="radio" name="mode" value="encrypt" checked> Encrypt
+        <input type="radio" name="mode" value="decrypt"> Decrypt
+        <br><br>
+
+        <label>Text:</label>
+        <input type="text" name="text" required>
+        <br><br>
+
+        <label>Key (Playfair / Vigenere):</label>
+        <input type="text" name="key">
+        <br><br>
+
+        <label>a (Affine):</label>
+        <input type="number" name="a">
+        <br><br>
+
+        <label>b (Affine):</label>
+        <input type="number" name="b">
+        <br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if result %}
+        <h3>Final Result:</h3>
+        <p><b>{{ result }}</b></p>
+
+        <h3>Intermediate Steps:</h3>
+        <ul>
+            {% for step in steps %}
+                <li>{{ step }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+</div>
+</body>
+</html>
